@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Monitoring PKL - Dashboard</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg, #0f172a, #0b1220);
+      color:white;
+      min-height:100vh;
+    }
+
+    header{
+      padding:20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(255,255,255,0.06);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    header h1{
+      font-size:20px;
+    }
+
+    .btn{
+      padding:10px 14px;
+      border:none;
+      border-radius:10px;
+      background:linear-gradient(135deg,#6366f1,#4f46e5);
+      color:white;
+      cursor:pointer;
+      font-weight:600;
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+    }
+
+    .container{
+      padding:20px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:15px;
+      margin-top:20px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.06);
+      padding:18px;
+      border-radius:15px;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    table{
+      width:100%;
+      margin-top:25px;
+      border-collapse:collapse;
+      border-radius:12px;
+      overflow:hidden;
+    }
+
+    th,td{
+      padding:12px;
+      text-align:left;
+    }
+
+    th{
+      background:rgba(255,255,255,0.1);
+    }
+
+    tr{
+      background:rgba(255,255,255,0.04);
+    }
+
+    tr:hover{
+      background:rgba(255,255,255,0.08);
+    }
+
+    .status{
+      padding:5px 10px;
+      border-radius:8px;
+      font-size:12px;
+      font-weight:600;
+    }
+
+    .aktif{background:#22c55e;}
+    .pending{background:#f59e0b;}
+    .selesai{background:#3b82f6;}
+
+    /* ===== MODAL ===== */
+    .modal{
+      display:none;
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.6);
+      justify-content:center;
+      align-items:center;
+    }
+
+    .modal-box{
+      background:white;
+      color:black;
+      padding:20px;
+      border-radius:15px;
+      width:300px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .modal-box input,
+    .modal-box select{
+      padding:10px;
+      border:1px solid #ddd;
+      border-radius:8px;
+    }
+
+    .btn-row{
+      display:flex;
+      justify-content:space-between;
+    }
+
+    .red{
+      background:#ef4444;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>📊 Monitoring PKL</h1>
+  <button class="btn" onclick="btn()">+ Tambah Siswa</button>
+</header>
+
+<div class="container">
+
+  <div class="cards">
+    <div class="card">
+      <h2>Total Siswa PKL</h2>
+      <p>120</p>
+    </div>
+
+    <div class="card">
+      <h2>Sedang PKL</h2>
+      <p>85</p>
+    </div>
+
+    <div class="card">
+      <h2>Selesai</h2>
+      <p>30</p>
+    </div>
+
+    <div class="card">
+      <h2>Pending</h2>
+      <p>5</p>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nama</th>
+        <th>Jurusan</th>
+        <th>Perusahaan</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr><td>ABDUL ROAHMAN</td><td>TKJ</td><td>PT. Digital Tech</td><td><span class="status aktif">Aktif</span></td></tr>
+      <tr><td>ANDRE SUMULE</td><td>TKJ</td><td>CV. Networkindo</td><td><span class="status pending">Pending</span></td></tr>
+      <tr><td>ARIEL RERUNG</td><td>TKJ</td><td>Studio Kreatif</td><td><span class="status selesai">Selesai</span></td></tr>
+      <tr><td>AIRIN GRECIA</td><td>TKJ</td><td>PT. Digital Tech</td><td><span class="status aktif">Aktif</span></td></tr>
+      <tr><td>ABIGAEL</td><td>TKJ</td><td>PT. Digital Tech</td><td><span class="status aktif">Aktif</span></td></tr>
+      <tr><td>ASTRI</td><td>TKJ</td><td>CV. Networkindo</td><td><span class="status pending">Pending</span></td></tr>
+      <tr><td>ASEF THEO</td><td>TKJ</td><td>CV. Networkindo</td><td><span class="status pending">Pending</span></td></tr>
+      <tr><td>BRAVE</td><td>TKJ</td><td>Studio Kreatif</td><td><span class="status selesai">Selesai</span></td></tr>
+      <tr><td>BIANCA</td><td>TKJ</td><td>Studio Kreatif</td><td><span class="status selesai">Selesai</span></td></tr>
+    </tbody>
+  </table>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3>Tambah Siswa</h3>
+
+    <input id="nama" placeholder="Nama Siswa">
+    <input id="jurusan" placeholder="Jurusan">
+    <input id="perusahaan" placeholder="Perusahaan">
+
+    <select id="status">
+      <option value="aktif">Aktif</option>
+      <option value="pending">Pending</option>
+      <option value="selesai">Selesai</option>
+    </select>
+
+    <div class="btn-row">
+      <button class="btn" onclick="simpan()">Simpan</button>
+      <button class="btn red" onclick="tutup()">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<script>
+
+function btn(){
+  document.getElementById("modal").style.display="flex";
+}
+
+function tutup(){
+  document.getElementById("modal").style.display="none";
+}
+
+function simpan(){
+  let nama = document.getElementById("nama").value;
+  let jurusan = document.getElementById("jurusan").value;
+  let perusahaan = document.getElementById("perusahaan").value;
+  let status = document.getElementById("status").value;
+
+  if(!nama || !jurusan || !perusahaan){
+    alert("Isi semua data!");
+    return;
+  }
+
+  let row = `
+    <tr>
+      <td>${nama}</td>
+      <td>${jurusan}</td>
+      <td>${perusahaan}</td>
+      <td><span class="status ${status}">${status}</span></td>
+    </tr>
+  `;
+
+  document.querySelector("tbody").innerHTML += row;
+
+  tutup();
+}
+
+</script>
+
+</body>
+</html>

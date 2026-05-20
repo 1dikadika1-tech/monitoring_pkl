@@ -1,0 +1,35 @@
+<script>
+function tambahSiswa() {
+  let nama = prompt("Masukkan Nama Siswa:");
+  if (!nama) return;
+
+  let jurusan = prompt("Masukkan Jurusan:");
+  if (!jurusan) return; src
+
+  let perusahaan = prompt("Masukkan Perusahaan:");
+  if (!perusahaan) return;
+
+  let status = prompt("Status (Aktif / Pending / Selesai):");
+  if (!status) return;
+
+  status = status.toLowerCase();
+
+  if (status !== "aktif" && status !== "pending" && status !== "selesai") {
+    alert("Status hanya boleh: Aktif / Pending / Selesai");
+    return;
+  }
+
+  let tbody = document.querySelector("tbody");
+
+  let row = `
+    <tr>
+      <td>${nama}</td>
+      <td>${jurusan}</td>
+      <td>${perusahaan}</td>
+      <td><span class="status ${status}">${status}</span></td>
+    </tr>
+  `;
+
+  tbody.innerHTML += row;
+}
+</script> src="index.html 2" 
